@@ -13,7 +13,8 @@ canvas{display:block}button{font:inherit;color:#fff;border:0;cursor:pointer;text
 .pad{position:fixed;right:24px;width:70px;height:70px;border-radius:50%;background:#0006}
 #mp input{display:block;width:100%;box-sizing:border-box;margin:6px 0;padding:8px;font:inherit}#mp button{background:#06c;padding:8px 12px;border-radius:6px}
 </style></head><body>
-<button id="open">Menu (Q)</button><div id="fps"></div><div id="mp" style="display:none;position:fixed;left:50%;top:12px;transform:translateX(-50%);background:#222e;padding:12px;border-radius:8px;width:250px;z-index:5;text-align:center">Photon multiplayer<input id="appid" placeholder="Your Photon Realtime App ID"><input id="room" placeholder="Room code" value="MONKE"><input id="region" placeholder="Region (us, eu, asia)" value="us"><button id="join">Join room</button> <button id="close">Close</button></div><button id="vr" style="position:fixed;right:12px;top:84px;background:#06c;padding:10px 14px;border-radius:8px">Enter VR</button><div id="menu"></div><div id="note">WASD move, Space jump, Shift down, drag to look. G or FIRE shoots the gun.</div>
+<button id="open">Menu (Q)</button><div id="fps"></div><div id="mp" style="display:none;position:fixed;left:50%;top:12px;transform:translateX(-50%);background:#222e;max-height:calc(100% - 48px);overflow:auto;padding:12px;border-radius:8px;width:250px;z-index:5;text-align:center">Photon multiplayer<input id="appid" placeholder="Your Photon Realtime App ID"><input id="room" placeholder="Room code" value="MONKE"><input id="region" placeholder="Region (us, eu, asia)" value="us"><button id="join">Join room</button> <button id="close">Close</button>
+<details id="how" style="text-align:left;margin-top:10px"><summary style="cursor:pointer">How to join rooms</summary><ol style="padding-left:20px;margin:8px 0;line-height:1.5"><li>Go to dashboard.photonengine.com and make a free account.</li><li>Create a new app with the type set to Realtime.</li><li>Copy its App ID and paste it in the top box.</li><li>Type a room code. A new code makes a new room.</li><li>Friends must use the same App ID, room code and region.</li><li>Press Join room, then wait for “Joined room”.</li><li>In VR: join first, then press Enter VR.</li></ol></details></div><button id="vr" style="position:fixed;right:12px;top:84px;background:#06c;padding:10px 14px;border-radius:8px">Enter VR</button><div id="menu"></div><div id="note">WASD move, Space jump, Shift down, drag to look. G or FIRE shoots the gun.</div>
 <div id="joy"><div id="knob"></div></div><button class="pad" id="jump" style="bottom:40px">JUMP</button><button class="pad" id="down" style="bottom:120px">DOWN</button><button class="pad" id="fire" style="bottom:200px">FIRE</button>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
@@ -60,7 +61,7 @@ const cats={Main:['Settings','Movement','Player','Visuals','Photon','Overpowered
  Settings:['Right hand menu','Notifications','Disconnect button','FPS counter'],
  Movement:['Plats','Platform Gun','Fly','Speed boost','Low gravity','Long arms','Super jump','Dash','Ice monke','Teleport Gun'],
  Player:['Big monke','Small monke','Spin','Invisible','Ghost monke'],
- Visuals:['Night time','Rainbow monke','Trail','Disco sky','Snow'],Photon:['Join room','Disconnect','Name tags'],
+ Visuals:['Night time','Rainbow monke','Trail','Disco sky','Snow'],Photon:['How to join rooms','Join room','Disconnect','Name tags'],
  Overpowered:['Block spam','Clear blocks','Save checkpoint','Load checkpoint'],
  Credits:['Glitch','Ossuary','Pubert','Notfishvr','iiDk'],'Cool people':['Bsu','Oxg','Crimson','W1ingz']};
 const tips={Glitch:"Ported the menu from iiDk's template",Ossuary:'Taught them how to mod',Pubert:'Helped a lot with the code',Notfishvr:'Helped a lot debugging',iiDk:'Made the original menu template',Bsu:'Cool person :D',Oxg:'Cool person :D',Crimson:'Cool person :D',W1ingz:'Cool person :D'};
@@ -78,6 +79,7 @@ function draw(){M.innerHTML='';M.style.display=open?'block':'none';M.style.left=
 function use(t){
  if(cats[t]){cat=t;page=0}else if(tips[t])note(tips[t]);
  else if(t=='Disconnect')leave();
+ else if(t=='How to join rooms'){if(R.xr.isPresenting)note('Exit VR to read this.');else{$('mp').style.display='block';$('how').open=true;open=false}}
  else if(t=='Join room'){if(R.xr.isPresenting)note('Join a room before entering VR.');else $('mp').style.display='block'}
  else if(t=='Dash'){const f=V(0,0,1).applyQuaternion(player.quaternion);dash.copy(f).multiplyScalar(14)}
  else if(t=='Save checkpoint'){check=player.position.clone();note('Checkpoint saved')}
